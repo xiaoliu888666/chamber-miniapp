@@ -1,0 +1,53 @@
+<view class="detail-page" wx:if="{{res}}">
+  <view class="card">
+    <view class="flex-between">
+      <text class="tag {{res.direction === 'offer' ? 'tag-green' : 'tag-amber'}}">{{res.direction === 'offer' ? '我能提供' : '我需要'}}</text>
+      <text class="tag tag-gray">{{res.type}}</text>
+    </view>
+    <text class="title">{{res.title}}</text>
+  </view>
+
+  <view class="card">
+    <view class="card-title">详情描述</view>
+    <text class="body-text">{{res.desc}}</text>
+  </view>
+
+  <view class="card">
+    <view class="card-title">发布企业</view>
+    <view class="flex-row" bindtap="goEnterprise">
+      <image class="ent-logo" src="{{res.enterprise_logo}}" mode="aspectFill" />
+      <text class="ent-name">{{res.enterprise_name}}</text>
+      <text class="arrow-right">›</text>
+    </view>
+  </view>
+
+  <!-- 联系方式 -->
+  <view class="card" wx:if="{{res.contact && (res.contact.name || res.contact.phone)}}">
+    <view class="card-title">联系方式</view>
+    <view class="contact-row" wx:if="{{res.contact.name}}">
+      <text class="contact-label">联系人</text>
+      <text class="contact-value">{{res.contact.name}}</text>
+    </view>
+    <view class="contact-row" wx:if="{{res.contact.phone}}">
+      <text class="contact-label">电话</text>
+      <text class="contact-value">{{res.contact.phone}}</text>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{res.tags.length}}">
+    <view class="flex-wrap">
+      <text class="tag tag-green" wx:for="{{res.tags}}" wx:key="*this">{{item}}</text>
+    </view>
+  </view>
+
+  <view class="footer-bar safe-bottom">
+    <view class="fav-btn" bindtap="onFav">
+      <text class="fav-icon">{{isFav ? '⭐' : '☆'}}</text>
+      <text class="fav-text">{{isFav ? '已收藏' : '收藏'}}</text>
+    </view>
+    <button class="fav-btn share-btn" open-type="share">
+      <text class="fav-icon">↗</text>
+      <text class="fav-text">分享</text>
+    </button>
+  </view>
+</view>

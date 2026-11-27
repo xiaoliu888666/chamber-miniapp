@@ -1,0 +1,15 @@
+<view class="page-container">
+  <view class="fav-item" wx:for="{{list}}" wx:key="_id" data-type="{{item.target_type}}" data-id="{{item.target_id}}" bindtap="goTarget">
+    <view class="fav-info">
+      <view class="flex-row">
+        <text class="tag tag-green">{{item.label}}</text>
+        <text class="fav-title ellipsis">{{item.target.title || item.target.name}}</text>
+      </view>
+      <text class="text-muted desc ellipsis-2">{{item.target.desc || item.target.main_business || item.target.intro || ''}}</text>
+    </view>
+  </view>
+  <view class="empty-wrap" wx:if="{{!list.length && !loading}}">
+    <view class="empty-icon">⭐</view>
+    <text class="empty-text">暂无收藏</text>
+  </view>
+</view>

@@ -1,0 +1,39 @@
+.top-tabs {
+  display: flex;
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 8rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.03);
+}
+
+.top-tab {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx 0;
+  font-size: 26rpx;
+  color: #666666;
+  border-radius: 14rpx;
+}
+
+.top-tab.active {
+  background: #0f6e56;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.item {
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.03);
+}
+
+.item-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1f2329;
+  flex: 1;
+  margin-right: 12rpx;
+}

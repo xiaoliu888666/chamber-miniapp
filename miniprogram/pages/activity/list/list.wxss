@@ -1,0 +1,97 @@
+.debug-box {
+  background: #fff8e6;
+  border: 1rpx solid #f0c36d;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.debug-error {
+  color: #d93026;
+  font-size: 24rpx;
+  display: block;
+  word-break: break-all;
+}
+
+.debug-info {
+  color: #0f6e56;
+  font-size: 24rpx;
+  display: block;
+}
+
+.act-card {
+  display: flex;
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.03);
+}
+
+.act-cover {
+  width: 200rpx;
+  height: 160rpx;
+  border-radius: 16rpx;
+  background: #f1f2f3;
+  flex-shrink: 0;
+}
+
+.act-cover-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 46rpx;
+  font-weight: 700;
+  letter-spacing: 2rpx;
+}
+
+.act-info {
+  flex: 1;
+  margin-left: 20rpx;
+  overflow: hidden;
+}
+
+.act-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1f2329;
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.act-meta {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.meta-icon {
+  font-size: 24rpx;
+  margin-right: 8rpx;
+}
+
+.fee-text {
+  font-size: 26rpx;
+  color: #ba7517;
+  font-weight: 600;
+}
+
+.publish-fab {
+  position: fixed;
+  right: 32rpx;
+  bottom: 180rpx;
+  background: #0f6e56;
+  color: #ffffff;
+  border-radius: 44rpx;
+  padding: 20rpx 32rpx;
+  font-size: 27rpx;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 6rpx 20rpx rgba(15, 110, 86, 0.35);
+}
+
+.fab-icon {
+  font-size: 34rpx;
+  margin-right: 8rpx;
+}

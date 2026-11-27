@@ -1,0 +1,50 @@
+.detail-page {
+  padding: 24rpx;
+  padding-bottom: 140rpx;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #1f2329;
+  display: block;
+  line-height: 1.5;
+}
+
+.meta {
+  margin-top: 16rpx;
+}
+
+.time {
+  margin-left: 12rpx;
+}
+
+.content {
+  font-size: 28rpx;
+  color: #444444;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.fav-fab {
+  position: fixed;
+  right: 32rpx;
+  bottom: 60rpx;
+  background: #ffffff;
+  border-radius: 40rpx;
+  padding: 16rpx 28rpx;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.08);
+}
+
+.fav-icon {
+  font-size: 32rpx;
+}
+
+.fav-text {
+  font-size: 24rpx;
+  color: #666666;
+  margin-left: 8rpx;
+}

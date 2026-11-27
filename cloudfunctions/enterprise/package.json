@@ -1,0 +1,9 @@
+{
+  "name": "enterprise",
+  "version": "1.0.0",
+  "description": "企业云函数：入驻申请、资料维护、成员管理、审核",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

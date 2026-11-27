@@ -1,0 +1,20 @@
+<view class="page-container">
+  <view class="mark-all" wx:if="{{list.length}}" bindtap="onMarkAll">全部标为已读</view>
+
+  <view class="msg-item {{item.is_read ? '' : 'unread'}}" wx:for="{{list}}" wx:key="_id"
+    data-id="{{item._id}}" data-type="{{item.link.type}}" data-linkid="{{item.link.id}}" bindtap="onRead">
+    <view class="flex-between">
+      <view class="flex-row">
+        <text class="tag {{item.type === '申请' ? 'tag-amber' : 'tag-green'}}">{{item.type}}</text>
+        <text class="msg-title ellipsis">{{item.title}}</text>
+      </view>
+      <text class="text-muted">{{item.timeText}}</text>
+    </view>
+    <text class="msg-content ellipsis-2">{{item.content}}</text>
+  </view>
+
+  <view class="empty-wrap" wx:if="{{!list.length && !loading}}">
+    <view class="empty-icon">🔔</view>
+    <text class="empty-text">暂无消息</text>
+  </view>
+</view>

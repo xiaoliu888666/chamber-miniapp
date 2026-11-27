@@ -1,0 +1,18 @@
+<view class="detail-page" wx:if="{{news}}">
+  <view class="card">
+    <text class="title">{{news.title}}</text>
+    <view class="flex-row meta">
+      <text class="tag tag-blue">{{news.category}}</text>
+      <text class="text-muted time">{{timeText}}</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <text class="content">{{news.content}}</text>
+  </view>
+
+  <view class="fav-fab" bindtap="onFav">
+    <text class="fav-icon">{{isFav ? '⭐' : '☆'}}</text>
+    <text class="fav-text">{{isFav ? '已收藏' : '收藏'}}</text>
+  </view>
+</view>

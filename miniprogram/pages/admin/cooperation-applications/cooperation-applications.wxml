@@ -1,0 +1,26 @@
+<view class="page-container">
+  <view class="top-tabs">
+    <view class="top-tab {{activeTab === 'pending' ? 'active' : ''}}" data-key="pending" bindtap="onTabTap">待处理</view>
+    <view class="top-tab {{activeTab === 'accepted' ? 'active' : ''}}" data-key="accepted" bindtap="onTabTap">已通过</view>
+    <view class="top-tab {{activeTab === 'rejected' ? 'active' : ''}}" data-key="rejected" bindtap="onTabTap">已拒绝</view>
+    <view class="top-tab {{activeTab === 'all' ? 'active' : ''}}" data-key="all" bindtap="onTabTap">全部</view>
+  </view>
+
+  <view class="app-item" wx:for="{{list}}" wx:key="_id">
+    <view class="flex-between">
+      <text class="coop-title ellipsis">{{item.cooperation_title || '合作机会'}}</text>
+      <text class="tag {{item.status === 'pending' ? 'tag-amber' : (item.status === 'accepted' ? 'tag-green' : 'tag-red')}}">{{item.statusText}}</text>
+    </view>
+    <text class="applicant">申请人：{{item.applicant_nickname || '未命名'}}{{item.applicant_phone ? ' · ' + item.applicant_phone : ''}}</text>
+    <text class="message ellipsis-2" wx:if="{{item.message}}">意向：{{item.message}}</text>
+    <view class="btn-row" wx:if="{{item.status === 'pending'}}">
+      <button class="btn-small btn-light" data-id="{{item._id}}" bindtap="onReject">拒绝</button>
+      <button class="btn-small btn-primary" data-id="{{item._id}}" bindtap="onAccept">接受</button>
+    </view>
+  </view>
+
+  <view class="empty-wrap" wx:if="{{!list.length && !loading}}">
+    <view class="empty-icon">📋</view>
+    <text class="empty-text">暂无申请</text>
+  </view>
+</view>

@@ -1,0 +1,19 @@
+<view class="page-container">
+  <view class="card" wx:for="{{list}}" wx:key="_id">
+    <view class="flex-between">
+      <view class="flex-row">
+        <image class="avatar" src="{{item.avatar}}" mode="aspectFill" />
+        <view class="user-info">
+          <text class="uname">{{item.nickname || item.form_data.name || '未命名'}}</text>
+          <text class="text-muted">{{item.phone || item.form_data.phone || ''}}</text>
+        </view>
+      </view>
+      <view wx:if="{{item.checkin.checked}}" class="checked-badge">✓ 已签到 {{item.checkinTime}}</view>
+      <button wx:else class="btn-small btn-primary" data-id="{{item._id}}" bindtap="onCheckin">签到</button>
+    </view>
+  </view>
+  <view class="empty-wrap" wx:if="{{!list.length && !loading}}">
+    <view class="empty-icon">📋</view>
+    <text class="empty-text">暂无报名</text>
+  </view>
+</view>

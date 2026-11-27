@@ -1,0 +1,60 @@
+<view class="page-container">
+  <view class="search-box">
+    <text class="search-icon">🔍</text>
+    <input class="search-input" placeholder="搜索企业 / 商机 / 活动 / 资讯" focus value="{{keyword}}" bindinput="onKeyword" bindconfirm="onSearch" confirm-type="search" />
+    <view class="search-btn" bindtap="onSearch">搜索</view>
+  </view>
+
+  <view wx:if="{{searching}}" class="loading-wrap">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">搜索中...</text>
+  </view>
+
+  <view wx:if="{{!searching && total === 0}}" class="hint">
+    <view class="empty-wrap">
+      <view class="empty-icon">🔍</view>
+      <text class="empty-text">输入关键词开始搜索</text>
+    </view>
+  </view>
+
+  <view wx:if="{{result.enterprises.length}}" class="group">
+    <view class="group-title">企业</view>
+    <view class="result-item" wx:for="{{result.enterprises}}" wx:key="_id" data-id="{{item._id}}" bindtap="goEnterprise">
+      <image class="result-logo" src="{{item.logo}}" mode="aspectFill" />
+      <text class="result-name">{{item.name}}</text>
+      <text class="result-arrow">›</text>
+    </view>
+  </view>
+
+  <view wx:if="{{result.resources.length}}" class="group">
+    <view class="group-title">资源</view>
+    <view class="result-item" wx:for="{{result.resources}}" wx:key="_id" data-id="{{item._id}}" bindtap="goResource">
+      <text class="result-name">{{item.title}}</text>
+      <text class="tag {{item.direction === 'offer' ? 'tag-green' : 'tag-amber'}}">{{item.direction === 'offer' ? '提供' : '需求'}}</text>
+    </view>
+  </view>
+
+  <view wx:if="{{result.cooperations.length}}" class="group">
+    <view class="group-title">合作机会</view>
+    <view class="result-item" wx:for="{{result.cooperations}}" wx:key="_id" data-id="{{item._id}}" bindtap="goCooperation">
+      <text class="result-name">{{item.title}}</text>
+      <text class="tag tag-blue">{{item.category}}</text>
+    </view>
+  </view>
+
+  <view wx:if="{{result.activities.length}}" class="group">
+    <view class="group-title">活动</view>
+    <view class="result-item" wx:for="{{result.activities}}" wx:key="_id" data-id="{{item._id}}" bindtap="goActivity">
+      <text class="result-name">{{item.title}}</text>
+      <text class="result-arrow">›</text>
+    </view>
+  </view>
+
+  <view wx:if="{{result.news.length}}" class="group">
+    <view class="group-title">资讯</view>
+    <view class="result-item" wx:for="{{result.news}}" wx:key="_id" data-id="{{item._id}}" bindtap="goNews">
+      <text class="result-name">{{item.title}}</text>
+      <text class="result-arrow">›</text>
+    </view>
+  </view>
+</view>

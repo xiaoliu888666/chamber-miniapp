@@ -1,0 +1,23 @@
+<view class="page-container">
+  <view class="top-tabs">
+    <view wx:for="{{types}}" wx:key="key" class="top-tab {{activeType === item.key ? 'active' : ''}}" data-key="{{item.key}}" bindtap="onTypeTap">{{item.label}}</view>
+  </view>
+
+  <view class="audit-item" wx:for="{{list}}" wx:key="_id">
+    <view class="flex-between">
+      <text class="title ellipsis">{{item.title}}</text>
+      <text class="tag tag-amber">待审核</text>
+    </view>
+    <text class="desc ellipsis-2">{{item.desc || item.intro || item.main_business || item.content}}</text>
+    <text class="text-muted">{{item.timeText}}</text>
+    <view class="btn-row">
+      <button class="btn-small btn-light" data-id="{{item._id}}" bindtap="onReject">驳回</button>
+      <button class="btn-small btn-primary" data-id="{{item._id}}" bindtap="onApprove">通过</button>
+    </view>
+  </view>
+
+  <view class="empty-wrap" wx:if="{{!list.length && !loading}}">
+    <view class="empty-icon">📋</view>
+    <text class="empty-text">暂无待审核内容</text>
+  </view>
+</view>

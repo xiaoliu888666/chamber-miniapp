@@ -1,0 +1,24 @@
+<view class="page-container" wx:if="{{act}}">
+  <view class="card">
+    <text class="title">{{act.title}}</text>
+    <text class="fee-text">{{feeText}}</text>
+  </view>
+
+  <view class="card">
+    <view class="card-title">报名信息</view>
+    <view class="form-item">
+      <text class="form-label">姓名 <text class="required">*</text></text>
+      <input class="form-input" placeholder="请输入姓名" value="{{formData.name}}" data-field="name" bindinput="onField" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">电话 <text class="required">*</text></text>
+      <input class="form-input" type="number" placeholder="请输入电话" value="{{formData.phone}}" data-field="phone" bindinput="onField" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">单位</text>
+      <input class="form-input" placeholder="请输入单位名称" value="{{formData.company}}" data-field="company" bindinput="onField" />
+    </view>
+  </view>
+
+  <button class="btn btn-primary" bindtap="onSubmit">{{act.is_paid ? '报名并支付 ' + feeText : '确认报名'}}</button>
+</view>

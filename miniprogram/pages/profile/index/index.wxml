@@ -1,0 +1,64 @@
+<view class="page-container">
+  <!-- 用户信息 -->
+  <view class="user-card">
+    <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+      <image class="avatar" src="{{user.avatar}}" mode="aspectFill" />
+    </button>
+    <view class="user-info">
+      <text class="uname" bindtap="onEditNickname">{{user.nickname || '点击设置昵称'}} ✏️</text>
+      <view class="flex-row">
+        <text class="tag tag-green">{{roleText}}</text>
+        <text class="ent-name ellipsis" wx:if="{{enterprise}}">{{enterprise.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 我的企业 -->
+  <view class="card">
+    <view class="menu-item" bindtap="goMyEnterprise">
+      <text class="menu-icon">🏢</text>
+      <text class="menu-text">我的企业</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="apply-hint" wx:if="{{!enterprise}}">
+      <button class="btn-small btn-primary" bindtap="goApply">入驻企业</button>
+    </view>
+  </view>
+
+  <!-- 我的内容 -->
+  <view class="card">
+    <view class="menu-item" bindtap="goMyItems">
+      <text class="menu-icon">📁</text>
+      <text class="menu-text">我的资源与合作</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goFavorites">
+      <text class="menu-icon">⭐</text>
+      <text class="menu-text">我的收藏</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goMessages">
+      <text class="menu-icon">🔔</text>
+      <text class="menu-text">消息中心</text>
+      <view class="flex-row">
+        <text class="badge" wx:if="{{unread > 0}}">{{unread}}</text>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 管理入口（仅管理员） -->
+  <view class="card" wx:if="{{user.role === 'chamber_admin' || user.role === 'enterprise_admin'}}">
+    <view class="card-title">管理</view>
+    <view class="menu-item" wx:if="{{user.role === 'chamber_admin'}}" bindtap="goAdminAudit">
+      <text class="menu-icon">🛡️</text>
+      <text class="menu-text">内容审核</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" wx:if="{{enterprise}}" bindtap="goMyEnterprise">
+      <text class="menu-icon">👥</text>
+      <text class="menu-text">企业成员管理</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+</view>

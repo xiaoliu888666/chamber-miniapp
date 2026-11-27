@@ -1,0 +1,9 @@
+{
+  "name": "news",
+  "version": "1.0.0",
+  "description": "资讯云函数：发布、审核",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

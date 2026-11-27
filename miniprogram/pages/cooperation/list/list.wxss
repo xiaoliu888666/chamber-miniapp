@@ -1,0 +1,28 @@
+.type-filter {
+  background: #ffffff;
+  border-radius: 14rpx;
+  padding: 20rpx 24rpx;
+  font-size: 26rpx;
+  color: #333333;
+  margin-bottom: 20rpx;
+}
+
+.arrow {
+  color: #999999;
+  margin-left: 4rpx;
+}
+
+.title {
+  font-size: 29rpx;
+  font-weight: 600;
+  color: #1f2329;
+  display: block;
+  margin: 16rpx 0 8rpx;
+}
+
+.desc {
+  font-size: 24rpx;
+  color: #666666;
+  display: block;
+  margin-bottom: 16rpx;
+}

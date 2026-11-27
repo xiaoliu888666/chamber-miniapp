@@ -1,0 +1,66 @@
+<view class="page-container">
+  <!-- 顶部 tab 切换 -->
+  <view class="top-tabs">
+    <view class="top-tab {{activeTab === 0 ? 'active' : ''}}" data-index="0" bindtap="onTabTap">资源共享</view>
+    <view class="top-tab {{activeTab === 1 ? 'active' : ''}}" data-index="1" bindtap="onTabTap">合作机会</view>
+  </view>
+
+  <!-- 资源共享 -->
+  <view wx:if="{{activeTab === 0}}">
+    <view class="seg-row">
+      <view class="seg-item {{direction === '' ? 'active' : ''}}" data-value="" bindtap="onDirectionChange">全部</view>
+      <view class="seg-item {{direction === 'offer' ? 'active' : ''}}" data-value="offer" bindtap="onDirectionChange">我能提供</view>
+      <view class="seg-item {{direction === 'need' ? 'active' : ''}}" data-value="need" bindtap="onDirectionChange">我需要</view>
+    </view>
+    <picker mode="selector" range="{{resourceTypes}}" bindchange="onResourceTypeChange">
+      <view class="type-filter">{{resourceType || '全部资源类型'}} <text class="arrow">▾</text></view>
+    </picker>
+
+    <view class="res-card" wx:for="{{resources}}" wx:key="_id" data-id="{{item._id}}" bindtap="goResourceDetail">
+      <view class="flex-between">
+        <text class="tag {{item.direction === 'offer' ? 'tag-green' : 'tag-amber'}}">{{item.direction === 'offer' ? '我能提供' : '我需要'}}</text>
+        <text class="tag tag-gray">{{item.type}}</text>
+      </view>
+      <text class="res-title ellipsis-2">{{item.title}}</text>
+      <text class="res-desc ellipsis-2">{{item.desc}}</text>
+      <view class="flex-between">
+        <text class="text-muted">{{item.enterprise_name}}</text>
+        <text class="text-muted">{{item.fav_count || 0}} 人收藏</text>
+      </view>
+    </view>
+    <view class="empty-wrap" wx:if="{{!resources.length}}">
+      <view class="empty-icon">🤝</view>
+      <text class="empty-text">暂无资源，点击右下角发布</text>
+    </view>
+  </view>
+
+  <!-- 合作机会 -->
+  <view wx:if="{{activeTab === 1}}">
+    <picker mode="selector" range="{{cooperationCategories}}" bindchange="onCategoryChange">
+      <view class="type-filter">{{category || '全部合作分类'}} <text class="arrow">▾</text></view>
+    </picker>
+
+    <view class="res-card" wx:for="{{cooperations}}" wx:key="_id" data-id="{{item._id}}" bindtap="goCooperationDetail">
+      <view class="flex-between">
+        <text class="tag tag-blue">{{item.category}}</text>
+        <text class="text-muted" wx:if="{{item.deadline}}">截止 {{item.deadline}}</text>
+      </view>
+      <text class="res-title ellipsis-2">{{item.title}}</text>
+      <text class="res-desc ellipsis-2">{{item.desc}}</text>
+      <view class="flex-between">
+        <text class="text-muted">{{item.enterprise_name}}</text>
+        <text class="text-muted">{{item.applicant_count || 0}} 人申请</text>
+      </view>
+    </view>
+    <view class="empty-wrap" wx:if="{{!cooperations.length}}">
+      <view class="empty-icon">💼</view>
+      <text class="empty-text">暂无合作机会</text>
+    </view>
+  </view>
+
+  <!-- 发布按钮 -->
+  <view class="publish-fab" bindtap="{{activeTab === 0 ? 'goPublishResource' : 'goPublishCooperation'}}">
+    <text class="fab-icon">＋</text>
+    <text>{{activeTab === 0 ? '发布资源' : '发布合作'}}</text>
+  </view>
+</view>

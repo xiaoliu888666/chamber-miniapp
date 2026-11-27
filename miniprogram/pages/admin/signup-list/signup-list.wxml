@@ -1,0 +1,29 @@
+<view class="page-container">
+  <view class="header-bar">
+    <text class="header-text">共 {{list.length}} 人报名</text>
+  </view>
+
+  <view class="signup-item" wx:for="{{list}}" wx:key="_id">
+    <view class="flex-between">
+      <view class="flex-row">
+        <image class="avatar" src="{{item.avatar}}" mode="aspectFill" />
+        <view class="user-info">
+          <text class="uname">{{item.form_data.name || item.nickname || '未命名'}}</text>
+          <text class="text-muted">{{item.form_data.phone || item.phone || ''}} {{item.form_data.company ? '· ' + item.form_data.company : ''}}</text>
+        </view>
+      </view>
+      <view>
+        <text class="tag {{item.status === 'confirmed' || item.status === 'paid' ? 'tag-green' : 'tag-amber'}}">{{item.statusText}}</text>
+        <text class="checkin-text" wx:if="{{item.checkinText}}">✓ {{item.checkinText}} 已签到</text>
+      </view>
+    </view>
+    <view class="btn-row" wx:if="{{!item.checkin.checked && (item.status === 'confirmed' || item.status === 'paid')}}">
+      <button class="btn-small btn-primary" data-id="{{item._id}}" bindtap="onCheckin">签到</button>
+    </view>
+  </view>
+
+  <view class="empty-wrap" wx:if="{{!list.length && !loading}}">
+    <view class="empty-icon">📋</view>
+    <text class="empty-text">暂无报名</text>
+  </view>
+</view>

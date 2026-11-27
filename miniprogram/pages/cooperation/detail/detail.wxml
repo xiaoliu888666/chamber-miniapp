@@ -1,0 +1,55 @@
+<view class="detail-page" wx:if="{{coop}}">
+  <view class="card">
+    <view class="flex-between">
+      <text class="tag tag-blue">{{coop.category}}</text>
+      <text class="text-muted">{{deadlineText}}</text>
+    </view>
+    <text class="title">{{coop.title}}</text>
+    <text class="amount" wx:if="{{coop.amount}}">预算/金额：{{coop.amount}}</text>
+  </view>
+
+  <view class="card">
+    <view class="card-title">需求详情</view>
+    <text class="body-text">{{coop.desc}}</text>
+  </view>
+
+  <view class="card">
+    <view class="card-title">发布企业</view>
+    <view class="flex-row" bindtap="goEnterprise">
+      <image class="ent-logo" src="{{coop.enterprise_logo}}" mode="aspectFill" />
+      <text class="ent-name">{{coop.enterprise_name}}</text>
+      <text class="arrow-right">›</text>
+    </view>
+  </view>
+
+  <!-- 联系方式 -->
+  <view class="card" wx:if="{{coop.contact && (coop.contact.name || coop.contact.phone)}}">
+    <view class="card-title">联系方式</view>
+    <view class="contact-row" wx:if="{{coop.contact.name}}">
+      <text class="contact-label">联系人</text>
+      <text class="contact-value">{{coop.contact.name}}</text>
+    </view>
+    <view class="contact-row" wx:if="{{coop.contact.phone}}">
+      <text class="contact-label">电话</text>
+      <text class="contact-value">{{coop.contact.phone}}</text>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{coop.tags.length}}">
+    <view class="flex-wrap">
+      <text class="tag tag-green" wx:for="{{coop.tags}}" wx:key="*this">{{item}}</text>
+    </view>
+  </view>
+
+  <view class="footer-bar safe-bottom">
+    <view class="fav-btn" bindtap="onFav">
+      <text class="fav-icon">{{isFav ? '⭐' : '☆'}}</text>
+      <text class="fav-text">{{isFav ? '已收藏' : '收藏'}}</text>
+    </view>
+    <button class="fav-btn share-btn" open-type="share">
+      <text class="fav-icon">↗</text>
+      <text class="fav-text">分享</text>
+    </button>
+    <button class="btn btn-primary flex-1" bindtap="onApply">申请合作</button>
+  </view>
+</view>

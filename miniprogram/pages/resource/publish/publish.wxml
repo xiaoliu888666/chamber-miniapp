@@ -1,0 +1,29 @@
+<view class="page-container">
+  <view class="card">
+    <view class="card-title">发布方向</view>
+    <view class="seg-row">
+      <view class="seg-item {{direction === 'offer' ? 'active offer' : ''}}" data-value="offer" bindtap="onDirection">我能提供</view>
+      <view class="seg-item {{direction === 'need' ? 'active need' : ''}}" data-value="need" bindtap="onDirection">我需要</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">资源信息</view>
+    <view class="form-item">
+      <text class="form-label">资源类型 <text class="required">*</text></text>
+      <picker mode="selector" range="{{resourceTypes}}" bindchange="onTypeChange">
+        <view class="form-picker">{{form.type || '请选择资源类型'}}</view>
+      </picker>
+    </view>
+    <view class="form-item">
+      <text class="form-label">标题 <text class="required">*</text></text>
+      <input class="form-input" placeholder="简要说明资源内容" value="{{form.title}}" data-field="title" bindinput="onField" maxlength="100" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">详细描述 <text class="required">*</text></text>
+      <textarea class="form-textarea" placeholder="请详细描述您能提供或需要的资源" value="{{form.desc}}" data-field="desc" bindinput="onField" maxlength="1000" />
+    </view>
+  </view>
+
+  <button class="btn btn-primary" bindtap="onSubmit">提交发布</button>
+</view>

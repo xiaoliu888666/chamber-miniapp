@@ -1,0 +1,40 @@
+<view class="page-container">
+  <!-- 搜索与筛选 -->
+  <view class="search-box">
+    <text class="search-icon">🔍</text>
+    <input class="search-input" placeholder="搜索企业名称" value="{{keyword}}" bindinput="onKeywordInput" bindconfirm="onSearch" />
+  </view>
+
+  <view class="filter-row">
+    <picker mode="selector" range="{{industries}}" value="{{0}}" bindchange="onIndustryChange">
+      <view class="filter-item">{{industry || '全部行业'}} <text class="arrow">▾</text></view>
+    </picker>
+    <input class="region-input" placeholder="输入地区筛选" value="{{region}}" bindinput="onRegionInput" bindconfirm="onRegionConfirm" />
+    <view class="apply-btn" bindtap="goApply">企业入驻</view>
+  </view>
+
+  <!-- 企业列表 -->
+  <view class="ent-card" wx:for="{{list}}" wx:key="_id" data-id="{{item._id}}" bindtap="goDetail">
+    <image wx:if="{{item.hasLogo}}" class="ent-logo" src="{{item.logo}}" mode="aspectFill" />
+    <view wx:else class="ent-logo ent-logo-placeholder" style="background:{{item.logoColor}};">{{item.logoText}}</view>
+    <view class="ent-info">
+      <view class="flex-row">
+        <text class="ent-name ellipsis">{{item.name}}</text>
+        <text class="tag tag-green" wx:if="{{item.industry}}">{{item.industry}}</text>
+      </view>
+      <text class="ent-biz ellipsis-2">{{item.main_business || '暂无主营业务介绍'}}</text>
+      <view class="flex-wrap tag-row">
+        <text class="mini-tag" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+      </view>
+      <text class="ent-region" wx:if="{{item.region}}">📍 {{item.region}}</text>
+    </view>
+  </view>
+
+  <view class="empty-wrap" wx:if="{{!list.length && !loading && !errorMsg}}">
+    <view class="empty-icon">🏢</view>
+    <text class="empty-text">暂无企业，快来入驻吧</text>
+  </view>
+  <view class="load-more" wx:if="{{list.length}}">
+    <text class="text-muted">{{hasMore ? '上拉加载更多' : '— 没有更多了 —'}}</text>
+  </view>
+</view>

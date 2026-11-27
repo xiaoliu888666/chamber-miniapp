@@ -1,0 +1,25 @@
+.avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: #f1f2f3;
+  flex-shrink: 0;
+}
+
+.user-info {
+  margin-left: 16rpx;
+}
+
+.uname {
+  font-size: 28rpx;
+  color: #1f2329;
+  display: block;
+}
+
+.checked-badge {
+  font-size: 24rpx;
+  color: #0f6e56;
+  background: #e1f5ee;
+  border-radius: 8rpx;
+  padding: 8rpx 16rpx;
+}

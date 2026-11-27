@@ -1,0 +1,9 @@
+{
+  "name": "message",
+  "version": "1.0.0",
+  "description": "消息云函数：站内消息查询、已读、订阅消息触发",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

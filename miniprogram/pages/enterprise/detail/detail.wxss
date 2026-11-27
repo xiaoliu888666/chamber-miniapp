@@ -1,0 +1,116 @@
+.detail-page {
+  padding: 24rpx;
+  padding-bottom: 160rpx;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 32rpx 28rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.03);
+}
+
+.logo {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 20rpx;
+  background: #f1f2f3;
+  flex-shrink: 0;
+}
+
+.logo-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 44rpx;
+  font-weight: 700;
+  letter-spacing: 2rpx;
+}
+
+.header-info {
+  margin-left: 24rpx;
+  flex: 1;
+}
+
+.name {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #1f2329;
+  display: block;
+  margin-bottom: 14rpx;
+}
+
+.body-text {
+  font-size: 27rpx;
+  color: #444444;
+  line-height: 1.7;
+  display: block;
+}
+
+.contact-row {
+  display: flex;
+  align-items: flex-start;
+  padding: 10rpx 0;
+}
+
+.contact-label {
+  width: 120rpx;
+  flex-shrink: 0;
+  font-size: 26rpx;
+  color: #999999;
+}
+
+.contact-value {
+  flex: 1;
+  font-size: 26rpx;
+  color: #1f2329;
+  word-break: break-all;
+}
+
+.tag {
+  font-size: 24rpx;
+  padding: 8rpx 20rpx;
+  border-radius: 8rpx;
+  margin-right: 12rpx;
+  margin-bottom: 12rpx;
+}
+
+.resource-line {
+  font-size: 26rpx;
+  color: #444444;
+  line-height: 1.8;
+}
+
+.footer-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  border-top: 1rpx solid #ececec;
+  display: flex;
+  align-items: center;
+  padding: 16rpx 24rpx;
+}
+
+.fav-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 90rpx;
+}
+
+.fav-icon {
+  font-size: 40rpx;
+  line-height: 1;
+}
+
+.fav-text {
+  font-size: 20rpx;
+  color: #666666;
+  margin-top: 4rpx;
+}

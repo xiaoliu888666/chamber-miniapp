@@ -1,0 +1,23 @@
+<view class="page-container">
+  <picker mode="selector" range="{{categories}}" bindchange="onCategoryChange">
+    <view class="type-filter">{{category || '全部合作分类'}} <text class="arrow">▾</text></view>
+  </picker>
+
+  <view class="card" wx:for="{{list}}" wx:key="_id" data-id="{{item._id}}" bindtap="goDetail">
+    <view class="flex-between">
+      <text class="tag tag-blue">{{item.category}}</text>
+      <text class="text-muted">{{item.timeText}}</text>
+    </view>
+    <text class="title ellipsis-2">{{item.title}}</text>
+    <text class="desc ellipsis-2">{{item.desc}}</text>
+    <view class="flex-between">
+      <text class="text-muted">{{item.enterprise_name}}</text>
+      <text class="text-muted">{{item.applicant_count || 0}} 人申请</text>
+    </view>
+  </view>
+
+  <view class="empty-wrap" wx:if="{{!list.length}}">
+    <view class="empty-icon">💼</view>
+    <text class="empty-text">暂无合作机会</text>
+  </view>
+</view>

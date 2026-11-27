@@ -1,0 +1,27 @@
+.seg-row {
+  display: flex;
+  background: #f7f8f9;
+  border-radius: 14rpx;
+  padding: 8rpx;
+}
+
+.seg-item {
+  flex: 1;
+  text-align: center;
+  padding: 18rpx 0;
+  font-size: 28rpx;
+  color: #666666;
+  border-radius: 10rpx;
+}
+
+.seg-item.active.offer {
+  background: #0f6e56;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.seg-item.active.need {
+  background: #ba7517;
+  color: #ffffff;
+  font-weight: 600;
+}

@@ -1,0 +1,125 @@
+<view class="page-container">
+  <!-- 顶部品牌区 -->
+  <view class="brand-bar">
+    <view class="brand-title">商会资源共享</view>
+    <view class="brand-sub">连接会员企业 · 共创商业价值</view>
+  </view>
+
+  <!-- 搜索栏 -->
+  <view class="search-bar" bindtap="goSearch">
+    <text class="search-icon">🔍</text>
+    <text class="search-placeholder">搜索企业 / 商机 / 活动 / 资讯</text>
+  </view>
+
+  <!-- 公告轮播 -->
+  <view class="notice-bar" wx:if="{{announcements.length}}">
+    <view class="notice-tag">公告</view>
+    <swiper class="notice-swiper" vertical autoplay circular interval="4000">
+      <swiper-item wx:for="{{announcements}}" wx:key="_id">
+        <view class="notice-text ellipsis">{{item.title}}</view>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <!-- 金刚区功能入口 -->
+  <view class="quick-grid">
+    <view class="quick-item" data-type="enterprise" bindtap="goQuick">
+      <view class="quick-icon" style="background:#e1f5ee;color:#0f6e56;">企</view>
+      <text class="quick-text">企业库</text>
+    </view>
+    <view class="quick-item" data-type="resource" bindtap="goQuick">
+      <view class="quick-icon" style="background:#e6f1fb;color:#185fa5;">供</view>
+      <text class="quick-text">资源共享</text>
+    </view>
+    <view class="quick-item" data-type="cooperation" bindtap="goQuick">
+      <view class="quick-icon" style="background:#faeeda;color:#ba7517;">合</view>
+      <text class="quick-text">合作机会</text>
+    </view>
+    <view class="quick-item" data-type="activity" bindtap="goQuick">
+      <view class="quick-icon" style="background:#fbeaf0;color:#993556;">活</view>
+      <text class="quick-text">活动中心</text>
+    </view>
+    <view class="quick-item" data-type="news" bindtap="goQuick">
+      <view class="quick-icon" style="background:#f1eefd;color:#534ab7;">讯</view>
+      <text class="quick-text">最新资讯</text>
+    </view>
+    <view class="quick-item" data-type="apply" bindtap="goQuick">
+      <view class="quick-icon" style="background:#fff4e5;color:#c9a227;">入</view>
+      <text class="quick-text">企业入驻</text>
+    </view>
+  </view>
+
+  <!-- 活动预告（置顶） -->
+  <view class="card" wx:if="{{activities.length}}">
+    <view class="flex-between card-head">
+      <text class="card-title">🔥 活动预告</text>
+      <text class="more-link" bindtap="goActivityList">更多 ›</text>
+    </view>
+    <view class="act-item" wx:for="{{activities}}" wx:key="_id" data-id="{{item._id}}" bindtap="goActivityDetail">
+      <image wx:if="{{item.hasCover}}" class="act-cover" src="{{item.cover}}" mode="aspectFill" />
+      <view wx:else class="act-cover act-cover-placeholder" style="background:{{item.coverColor}};">{{item.coverText}}</view>
+      <view class="act-info">
+        <text class="act-title ellipsis-2">{{item.title}}</text>
+        <text class="act-location">📍 {{item.location}}</text>
+      </view>
+      <text class="coop-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 合作机会（置顶） -->
+  <view class="card" wx:if="{{cooperations.length}}">
+    <view class="flex-between card-head">
+      <text class="card-title">💼 合作机会</text>
+      <text class="more-link" bindtap="goQuick" data-type="cooperation">更多 ›</text>
+    </view>
+    <view class="coop-item" wx:for="{{cooperations}}" wx:key="_id" data-id="{{item._id}}" bindtap="goCooperationDetail">
+      <view class="coop-tag">{{item.category}}</view>
+      <view class="coop-body">
+        <text class="coop-title ellipsis">{{item.title}}</text>
+        <text class="coop-company ellipsis">{{item.enterprise_name}}</text>
+      </view>
+      <text class="coop-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 推荐企业 -->
+  <view class="card" wx:if="{{enterprises.length}}">
+    <view class="flex-between card-head">
+      <text class="card-title">🏢 推荐企业</text>
+      <text class="more-link" bindtap="goEnterpriseList">更多 ›</text>
+    </view>
+    <view class="ent-grid">
+      <view class="ent-item" wx:for="{{enterprises}}" wx:key="_id" data-id="{{item._id}}" bindtap="goEnterpriseDetail">
+        <view class="ent-item-row">
+          <image wx:if="{{item.hasLogo}}" class="ent-logo" src="{{item.logo}}" mode="aspectFill" />
+          <view wx:else class="ent-logo ent-logo-placeholder" style="background:{{item.logoColor}};">{{item.logoText}}</view>
+          <view class="ent-item-info">
+            <text class="ent-name">{{item.name}}</text>
+            <text class="ent-industry" wx:if="{{item.industry}}">{{item.industry}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 最新资讯（公众号推文） -->
+  <view class="card" wx:if="{{news.length}}">
+    <view class="flex-between card-head">
+      <text class="card-title">📰 最新资讯</text>
+      <text class="more-link" bindtap="goNewsList">更多 ›</text>
+    </view>
+    <view class="news-item" wx:for="{{news}}" wx:key="_id" data-id="{{item._id}}" bindtap="goNewsDetail">
+      <view class="news-text">
+        <text class="news-title ellipsis-2">{{item.title}}</text>
+        <text class="news-time">{{item.timeText}}</text>
+      </view>
+      <image wx:if="{{item.cover}}" class="news-cover" src="{{item.cover}}" mode="aspectFill" />
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-wrap" wx:if="{{!loading && !announcements.length && !enterprises.length && !cooperations.length && !activities.length && !news.length}}">
+    <view class="empty-icon">📭</view>
+    <text class="empty-text">内容正在筹备中，敬请期待</text>
+  </view>
+</view>

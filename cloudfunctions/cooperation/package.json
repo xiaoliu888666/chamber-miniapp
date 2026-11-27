@@ -1,0 +1,9 @@
+{
+  "name": "cooperation",
+  "version": "1.0.0",
+  "description": "合作机会云函数：发布、申请、处理申请、关闭",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

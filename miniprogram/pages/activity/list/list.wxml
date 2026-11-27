@@ -1,0 +1,30 @@
+<view class="page-container">
+  <view class="act-card" wx:for="{{list}}" wx:key="_id" data-id="{{item._id}}" bindtap="goDetail">
+    <image wx:if="{{item.hasCover}}" class="act-cover" src="{{item.cover}}" mode="aspectFill" />
+    <view wx:else class="act-cover act-cover-placeholder" style="background:{{item.coverColor}};">{{item.coverText}}</view>
+    <view class="act-info">
+      <text class="act-title ellipsis-2">{{item.title}}</text>
+      <view class="act-meta">
+        <text class="meta-icon">🕐</text>
+        <text class="text-muted">{{item.startText}}</text>
+      </view>
+      <view class="act-meta">
+        <text class="meta-icon">📍</text>
+        <text class="text-muted ellipsis">{{item.location}}</text>
+      </view>
+      <view class="flex-between">
+        <text class="fee-text">{{item.feeText}}</text>
+        <text class="text-muted">已报名 {{item.signup_count || 0}}{{item.capacity ? '/' + item.capacity : ''}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-wrap" wx:if="{{!list.length && !errorMsg}}">
+    <view class="empty-icon">📅</view>
+    <text class="empty-text">暂无活动，敬请期待</text>
+  </view>
+  <view class="publish-fab" bindtap="goPublish">
+    <text class="fab-icon">＋</text>
+    <text>发布活动</text>
+  </view>
+</view>

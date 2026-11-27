@@ -1,0 +1,47 @@
+<view class="page-container">
+  <!-- 未入驻 -->
+  <view wx:if="{{!enterprise}}" class="empty-wrap">
+    <view class="empty-icon">🏢</view>
+    <text class="empty-text">您还未加入企业</text>
+    <button class="btn btn-primary" style="margin-top:40rpx;" bindtap="goApply">立即入驻</button>
+  </view>
+
+  <!-- 已入驻 -->
+  <block wx:else>
+    <view class="card">
+      <view class="flex-row">
+        <image wx:if="{{enterprise.hasLogo}}" class="ent-logo" src="{{enterprise.logo}}" mode="aspectFill" />
+        <view wx:else class="ent-logo ent-logo-placeholder" style="background:{{enterprise.logoColor}};">{{enterprise.logoText}}</view>
+        <view class="ent-info">
+          <text class="ent-name">{{enterprise.name}}</text>
+          <text class="tag tag-green" style="margin-top:8rpx;">{{enterprise.industry}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="card" wx:if="{{isAdmin}}">
+      <view class="card-title">企业资料维护</view>
+      <view class="form-item">
+        <text class="form-label">企业简介</text>
+        <textarea class="form-textarea" value="{{enterprise.intro}}" data-field="intro" bindinput="onField" maxlength="500" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">主营业务</text>
+        <textarea class="form-textarea" value="{{enterprise.main_business}}" data-field="main_business" bindinput="onField" maxlength="200" />
+      </view>
+      <button class="btn btn-primary" bindtap="onSave">保存资料</button>
+    </view>
+
+    <view class="card" wx:if="{{isAdmin && members.length}}">
+      <view class="card-title">企业成员（{{members.length}}）</view>
+      <view class="member" wx:for="{{members}}" wx:key="_id">
+        <image wx:if="{{item.hasAvatar}}" class="member-avatar" src="{{item.avatar}}" mode="aspectFill" />
+        <view wx:else class="member-avatar member-avatar-placeholder" style="background:{{item.avatarColor}};">{{item.avatarText}}</view>
+        <view class="member-info">
+          <text class="member-name">{{item.nickname || '未命名'}}</text>
+          <text class="text-muted">{{item.role === 'enterprise_admin' ? '企业管理员' : '成员'}}</text>
+        </view>
+      </view>
+    </view>
+  </block>
+</view>

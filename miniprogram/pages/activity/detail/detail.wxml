@@ -1,0 +1,76 @@
+<view class="detail-page" wx:if="{{act}}">
+  <image wx:if="{{act.hasCover}}" class="cover" src="{{act.cover}}" mode="aspectFill" />
+  <view wx:else class="cover cover-placeholder" style="background:{{act.coverColor}};">{{act.coverText}}</view>
+  <view class="card">
+    <text class="title">{{act.title}}</text>
+  </view>
+
+  <view class="card">
+    <view class="meta-row">
+      <text class="meta-icon">🕐</text>
+      <text class="meta-text">开始：{{startText}}</text>
+    </view>
+    <view class="meta-row">
+      <text class="meta-icon">🕐</text>
+      <text class="meta-text">结束：{{endText}}</text>
+    </view>
+    <view class="meta-row">
+      <text class="meta-icon">📍</text>
+      <text class="meta-text">{{act.location}}</text>
+    </view>
+    <view class="meta-row">
+      <text class="meta-icon">💰</text>
+      <text class="meta-text">{{feeText}}</text>
+    </view>
+    <view class="meta-row" wx:if="{{act.capacity}}">
+      <text class="meta-icon">👥</text>
+      <text class="meta-text">名额 {{act.capacity}} 人（已报 {{act.signup_count}}）</text>
+    </view>
+  </view>
+
+  <!-- 活动负责人 -->
+  <view class="card" wx:if="{{act.contact && (act.contact.name || act.contact.phone)}}">
+    <view class="card-title">活动负责人</view>
+    <view class="contact-row" wx:if="{{act.contact.name}}">
+      <text class="contact-label">负责人</text>
+      <text class="contact-value">{{act.contact.name}}</text>
+    </view>
+    <view class="contact-row" wx:if="{{act.contact.phone}}">
+      <text class="contact-label">电话</text>
+      <text class="contact-value">{{act.contact.phone}}</text>
+    </view>
+  </view>
+
+  <!-- 报名名单（接龙） -->
+  <view class="card">
+    <view class="card-title">报名接龙（{{signups.length}} 人）</view>
+    <view class="signup-list" wx:if="{{signups.length}}">
+      <view class="signup-item" wx:for="{{signups}}" wx:key="index">
+        <text class="signup-index">{{index + 1}}.</text>
+        <view class="signup-body">
+          <text class="signup-name">{{item.name}}</text>
+          <text class="signup-company" wx:if="{{item.company}}">{{item.company}}</text>
+        </view>
+        <text class="signup-phone" wx:if="{{item.phone}}">{{item.phone}}</text>
+      </view>
+    </view>
+    <text class="empty-text" wx:else>还没有人报名，快来抢沙发～</text>
+  </view>
+
+  <view class="card">
+    <view class="card-title">活动详情</view>
+    <text class="body-text">{{act.desc}}</text>
+  </view>
+
+  <view class="footer-bar safe-bottom">
+    <view class="fav-btn" bindtap="onFav">
+      <text class="fav-icon">{{isFav ? '⭐' : '☆'}}</text>
+      <text class="fav-text">{{isFav ? '已收藏' : '收藏'}}</text>
+    </view>
+    <button class="fav-btn share-btn" open-type="share">
+      <text class="fav-icon">↗</text>
+      <text class="fav-text">分享</text>
+    </button>
+    <button class="btn btn-primary flex-1" bindtap="onSignup">立即报名</button>
+  </view>
+</view>

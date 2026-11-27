@@ -1,0 +1,35 @@
+# ===== 系统文件 =====
+.DS_Store
+Thumbs.db
+*.log
+
+# ===== 依赖 =====
+node_modules/
+cloudfunctions/**/node_modules/
+admin-web/node_modules/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# ===== 构建产物 =====
+dist/
+build/
+admin-web/dist/
+*.min.js
+
+# ===== 生成的文件（AI 生图、临时文件）=====
+generated-images/
+*.tmp
+.tmp/
+
+# ===== 私有配置（含敏感信息）=====
+project.private.config.json
+
+# ===== 云函数本地调试产物 =====
+cloudfunctions/**/.env
+cloudfunctions/**/*.tgz
+
+# ===== 编辑器 =====
+.vscode/
+.idea/
+*.swp

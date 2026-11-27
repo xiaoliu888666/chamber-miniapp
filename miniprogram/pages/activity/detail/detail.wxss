@@ -1,0 +1,179 @@
+.detail-page {
+  padding-bottom: 160rpx;
+}
+
+.cover {
+  width: 100%;
+  height: 360rpx;
+  background: #f1f2f3;
+}
+
+.cover-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 88rpx;
+  font-weight: 700;
+  letter-spacing: 4rpx;
+}
+
+.title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #1f2329;
+  display: block;
+}
+
+/* 报名接龙 */
+.contact-row {
+  display: flex;
+  align-items: flex-start;
+  padding: 10rpx 0;
+}
+
+.contact-label {
+  width: 120rpx;
+  flex-shrink: 0;
+  font-size: 26rpx;
+  color: #999999;
+}
+
+.contact-value {
+  flex: 1;
+  font-size: 26rpx;
+  color: #1f2329;
+  word-break: break-all;
+}
+
+.signup-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.signup-item {
+  display: flex;
+  align-items: center;
+  padding: 14rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.signup-item:last-child {
+  border-bottom: none;
+}
+
+.signup-index {
+  width: 48rpx;
+  flex-shrink: 0;
+  font-size: 26rpx;
+  color: #0f6e56;
+  font-weight: 600;
+}
+
+.signup-name {
+  font-size: 28rpx;
+  color: #1f2329;
+  font-weight: 500;
+  display: block;
+}
+
+.signup-body {
+  flex: 1;
+  margin-left: 8rpx;
+}
+
+.signup-phone {
+  font-size: 24rpx;
+  color: #666666;
+  margin-left: 16rpx;
+  flex-shrink: 0;
+}
+
+.signup-company {
+  font-size: 24rpx;
+  color: #999999;
+  margin-top: 2rpx;
+}
+
+.empty-text {
+  font-size: 24rpx;
+  color: #999999;
+  display: block;
+  padding: 20rpx 0;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  margin: 20rpx 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.03);
+}
+
+.meta-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 18rpx;
+}
+
+.meta-icon {
+  font-size: 28rpx;
+  margin-right: 12rpx;
+}
+
+.meta-text {
+  font-size: 26rpx;
+  color: #444444;
+}
+
+.body-text {
+  font-size: 27rpx;
+  color: #444444;
+  line-height: 1.7;
+  display: block;
+}
+
+.footer-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  border-top: 1rpx solid #ececec;
+  display: flex;
+  align-items: center;
+  padding: 16rpx 24rpx;
+}
+
+.fav-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 90rpx;
+  margin-right: 20rpx;
+}
+
+.share-btn {
+  padding: 0;
+  margin: 0 20rpx 0 0;
+  background: transparent;
+  border: none;
+  line-height: 1;
+  font-size: inherit;
+  color: inherit;
+}
+
+.share-btn::after {
+  border: none;
+}
+
+.fav-icon {
+  font-size: 40rpx;
+  line-height: 1;
+}
+
+.fav-text {
+  font-size: 20rpx;
+  color: #666666;
+  margin-top: 4rpx;
+}

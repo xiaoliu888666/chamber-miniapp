@@ -1,0 +1,9 @@
+{
+  "name": "resource",
+  "version": "1.0.0",
+  "description": "资源云函数：双向发布、审核、上下架",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

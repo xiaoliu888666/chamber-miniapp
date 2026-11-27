@@ -1,0 +1,14 @@
+.title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1f2329;
+  display: block;
+}
+
+.fee-text {
+  font-size: 28rpx;
+  color: #ba7517;
+  font-weight: 600;
+  display: block;
+  margin-top: 12rpx;
+}

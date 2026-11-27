@@ -1,0 +1,47 @@
+.header-bar {
+  padding: 8rpx 0 16rpx;
+}
+
+.header-text {
+  font-size: 26rpx;
+  color: #666666;
+}
+
+.signup-item {
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.03);
+}
+
+.avatar {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  background: #f1f2f3;
+  flex-shrink: 0;
+}
+
+.user-info {
+  margin-left: 16rpx;
+}
+
+.uname {
+  font-size: 28rpx;
+  color: #1f2329;
+  display: block;
+}
+
+.checkin-text {
+  display: block;
+  font-size: 22rpx;
+  color: #0f6e56;
+  margin-top: 4rpx;
+}
+
+.btn-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16rpx;
+}

@@ -1,0 +1,76 @@
+<view class="detail-page" wx:if="{{ent}}">
+  <!-- 头部 -->
+  <view class="header">
+    <image wx:if="{{ent.hasLogo}}" class="logo" src="{{ent.logo}}" mode="aspectFill" />
+    <view wx:else class="logo logo-placeholder" style="background:{{ent.logoColor}};">{{ent.logoText}}</view>
+    <view class="header-info">
+      <text class="name">{{ent.name}}</text>
+      <view class="flex-wrap">
+        <text class="tag tag-green" wx:if="{{ent.industry}}">{{ent.industry}}</text>
+        <text class="tag tag-gray" wx:if="{{ent.region}}">{{ent.region}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 简介 -->
+  <view class="card">
+    <view class="card-title">企业简介</view>
+    <text class="body-text">{{ent.intro || '暂无简介'}}</text>
+  </view>
+
+  <!-- 主营业务 -->
+  <view class="card">
+    <view class="card-title">主营业务</view>
+    <text class="body-text">{{ent.main_business || '暂无'}}</text>
+  </view>
+
+  <!-- 联系方式 -->
+  <view class="card" wx:if="{{ent.contact}}">
+    <view class="card-title">联系方式</view>
+    <view class="contact-row" wx:if="{{ent.contact.name}}">
+      <text class="contact-label">联系人</text>
+      <text class="contact-value">{{ent.contact.name}}</text>
+    </view>
+    <view class="contact-row" wx:if="{{ent.contact.phone}}">
+      <text class="contact-label">电话</text>
+      <text class="contact-value">{{ent.contact.phone}}</text>
+    </view>
+    <view class="contact-row" wx:if="{{ent.contact.wechat && ent.contact.wechat !== '手机同号' && ent.contact.wechat !== '同电话' && ent.contact.wechat !== '同手机号'}}">
+      <text class="contact-label">微信</text>
+      <text class="contact-value">{{ent.contact.wechat}}</text>
+    </view>
+    <view class="contact-row" wx:if="{{ent.contact.address}}">
+      <text class="contact-label">地址</text>
+      <text class="contact-value">{{ent.contact.address}}</text>
+    </view>
+  </view>
+
+  <!-- 标签 -->
+  <view class="card" wx:if="{{ent.tags.length}}">
+    <view class="card-title">企业标签</view>
+    <view class="flex-wrap">
+      <text class="tag tag-green" wx:for="{{ent.tags}}" wx:key="*this">{{item}}</text>
+    </view>
+  </view>
+
+  <!-- 可提供资源 -->
+  <view class="card" wx:if="{{ent.offer_resources.length}}">
+    <view class="card-title">可提供资源</view>
+    <view class="resource-line" wx:for="{{ent.offer_resources}}" wx:key="*this">✓ {{item}}</view>
+  </view>
+
+  <!-- 所需资源 -->
+  <view class="card" wx:if="{{ent.need_resources.length}}">
+    <view class="card-title">所需资源</view>
+    <view class="resource-line" wx:for="{{ent.need_resources}}" wx:key="*this">● {{item}}</view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="footer-bar safe-bottom">
+    <view class="fav-btn" bindtap="onFav">
+      <text class="fav-icon">{{isFav ? '⭐' : '☆'}}</text>
+      <text class="fav-text">{{isFav ? '已收藏' : '收藏'}}</text>
+    </view>
+    <button class="btn btn-primary flex-1" bindtap="onCooperation">发起合作</button>
+  </view>
+</view>

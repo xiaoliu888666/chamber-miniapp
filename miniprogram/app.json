@@ -1,0 +1,53 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/enterprise/list/list",
+    "pages/enterprise/detail/detail",
+    "pages/enterprise/apply/apply",
+    "pages/resource/list/list",
+    "pages/resource/detail/detail",
+    "pages/resource/publish/publish",
+    "pages/cooperation/list/list",
+    "pages/cooperation/detail/detail",
+    "pages/cooperation/publish/publish",
+    "pages/activity/list/list",
+    "pages/activity/detail/detail",
+    "pages/activity/publish/publish",
+    "pages/activity/signup/signup",
+    "pages/activity/checkin/checkin",
+    "pages/news/list/list",
+    "pages/news/detail/detail",
+    "pages/search/search",
+    "pages/profile/index/index",
+    "pages/profile/my-enterprise/my-enterprise",
+    "pages/profile/favorites/favorites",
+    "pages/profile/messages/messages",
+    "pages/profile/my-items/my-items",
+    "pages/admin/audit/audit",
+    "pages/admin/cooperation-applications/cooperation-applications",
+    "pages/admin/signup-list/signup-list"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTitleText": "商会资源共享",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f5f6f7"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#999999",
+    "selectedColor": "#0f6e56",
+    "backgroundColor": "#ffffff",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "首页" },
+      { "pagePath": "pages/enterprise/list/list", "text": "企业" },
+      { "pagePath": "pages/resource/list/list", "text": "商机" },
+      { "pagePath": "pages/activity/list/list", "text": "活动" },
+      { "pagePath": "pages/profile/index/index", "text": "我的" }
+    ]
+  },
+  "usingComponents": {},
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

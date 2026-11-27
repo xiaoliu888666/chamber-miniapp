@@ -1,0 +1,6 @@
+.tips {
+  text-align: center;
+  padding: 24rpx 0;
+  color: #999999;
+  font-size: 24rpx;
+}

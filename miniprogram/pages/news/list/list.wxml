@@ -1,0 +1,21 @@
+<view class="page-container">
+  <picker mode="selector" range="{{categories}}" bindchange="onCategoryChange">
+    <view class="type-filter">{{category || '全部资讯分类'}} <text class="arrow">▾</text></view>
+  </picker>
+
+  <view class="news-item" wx:for="{{list}}" wx:key="_id" data-id="{{item._id}}" bindtap="goDetail">
+    <view class="news-text">
+      <text class="news-title ellipsis-2">{{item.title}}</text>
+      <view class="flex-row">
+        <text class="tag tag-blue">{{item.category}}</text>
+        <text class="text-muted time">{{item.timeText}}</text>
+      </view>
+    </view>
+    <image wx:if="{{item.cover}}" class="news-cover" src="{{item.cover}}" mode="aspectFill" />
+  </view>
+
+  <view class="empty-wrap" wx:if="{{!list.length}}">
+    <view class="empty-icon">📰</view>
+    <text class="empty-text">暂无资讯</text>
+  </view>
+</view>

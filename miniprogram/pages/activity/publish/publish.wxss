@@ -1,0 +1,9 @@
+.half {
+  flex: 1;
+  margin-right: 16rpx;
+  color: #333333;
+}
+
+.half:last-child {
+  margin-right: 0;
+}

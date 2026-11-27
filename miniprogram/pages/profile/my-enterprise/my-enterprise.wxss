@@ -1,0 +1,63 @@
+.empty-wrap {
+  padding-top: 100rpx;
+}
+
+.ent-logo {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 16rpx;
+  background: #f1f2f3;
+}
+
+.ent-logo-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 34rpx;
+  font-weight: 700;
+  letter-spacing: 2rpx;
+}
+
+.ent-info {
+  margin-left: 20rpx;
+}
+
+.ent-name {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #1f2329;
+  display: block;
+}
+
+.member {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0;
+}
+
+.member-avatar {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  background: #f1f2f3;
+}
+
+.member-avatar-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.member-info {
+  margin-left: 16rpx;
+}
+
+.member-name {
+  font-size: 26rpx;
+  color: #1f2329;
+  display: block;
+}

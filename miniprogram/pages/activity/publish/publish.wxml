@@ -1,0 +1,47 @@
+<view class="page-container">
+  <view class="card">
+    <view class="form-item">
+      <text class="form-label">活动标题 <text class="required">*</text></text>
+      <input class="form-input" placeholder="请输入活动标题" value="{{form.title}}" data-field="title" bindinput="onField" maxlength="100" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">开始时间 <text class="required">*</text></text>
+      <view class="flex-row">
+        <picker mode="date" bindchange="onStartDate"><view class="form-input half">{{startDate || '选择日期'}}</view></picker>
+        <picker mode="selector" range="{{hours}}" bindchange="onStartHour"><view class="form-input half">{{startHour ? startHour + ':00' : '选择小时'}}</view></picker>
+      </view>
+    </view>
+    <view class="form-item">
+      <text class="form-label">结束时间</text>
+      <view class="flex-row">
+        <picker mode="date" bindchange="onEndDate"><view class="form-input half">{{endDate || '选择日期'}}</view></picker>
+        <picker mode="selector" range="{{hours}}" bindchange="onEndHour"><view class="form-input half">{{endHour ? endHour + ':00' : '选择小时'}}</view></picker>
+      </view>
+    </view>
+    <view class="form-item">
+      <text class="form-label">活动地点</text>
+      <input class="form-input" placeholder="请输入活动地点" value="{{form.location}}" data-field="location" bindinput="onField" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">负责人 <text class="required">*</text></text>
+      <input class="form-input" placeholder="请输入负责人姓名" value="{{form.contact_name}}" data-field="contact_name" bindinput="onField" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">联系电话 <text class="required">*</text></text>
+      <input class="form-input" type="number" placeholder="请输入联系电话" value="{{form.contact_phone}}" data-field="contact_phone" bindinput="onField" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">名额（0=不限）</text>
+      <input class="form-input" type="number" placeholder="请输入名额" value="{{form.capacity}}" data-field="capacity" bindinput="onField" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">报名费用（元，0=免费）</text>
+      <input class="form-input" type="digit" placeholder="请输入费用" value="{{form.fee}}" data-field="fee" bindinput="onField" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">活动详情</text>
+      <textarea class="form-textarea" placeholder="请输入活动详情" value="{{form.desc}}" data-field="desc" bindinput="onField" maxlength="2000" />
+    </view>
+  </view>
+  <button class="btn btn-primary" bindtap="onSubmit">提交发布</button>
+</view>

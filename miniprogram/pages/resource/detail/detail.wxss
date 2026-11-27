@@ -1,0 +1,111 @@
+.detail-page {
+  padding: 24rpx;
+  padding-bottom: 160rpx;
+}
+
+.title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #1f2329;
+  display: block;
+  margin-top: 16rpx;
+}
+
+.body-text {
+  font-size: 27rpx;
+  color: #444444;
+  line-height: 1.7;
+  display: block;
+}
+
+.ent-logo {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 12rpx;
+  background: #f1f2f3;
+}
+
+.ent-name {
+  flex: 1;
+  margin-left: 16rpx;
+  font-size: 28rpx;
+  color: #1f2329;
+}
+
+.arrow-right {
+  color: #cccccc;
+  font-size: 32rpx;
+}
+
+.contact-row {
+  display: flex;
+  align-items: flex-start;
+  padding: 10rpx 0;
+}
+
+.contact-label {
+  width: 120rpx;
+  flex-shrink: 0;
+  font-size: 26rpx;
+  color: #999999;
+}
+
+.contact-value {
+  flex: 1;
+  font-size: 26rpx;
+  color: #1f2329;
+  word-break: break-all;
+}
+
+.tag {
+  font-size: 24rpx;
+  padding: 8rpx 20rpx;
+  border-radius: 8rpx;
+  margin-right: 12rpx;
+  margin-bottom: 12rpx;
+}
+
+.footer-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  border-top: 1rpx solid #ececec;
+  display: flex;
+  align-items: center;
+  padding: 16rpx 24rpx;
+}
+
+.fav-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 90rpx;
+  margin-right: 20rpx;
+}
+
+.share-btn {
+  padding: 0;
+  margin: 0 20rpx 0 0;
+  background: transparent;
+  border: none;
+  line-height: 1;
+  font-size: inherit;
+  color: inherit;
+}
+
+.share-btn::after {
+  border: none;
+}
+
+.fav-icon {
+  font-size: 40rpx;
+  line-height: 1;
+}
+
+.fav-text {
+  font-size: 20rpx;
+  color: #666666;
+  margin-top: 4rpx;
+}

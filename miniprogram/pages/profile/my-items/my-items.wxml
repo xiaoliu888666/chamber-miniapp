@@ -1,0 +1,51 @@
+<view class="page-container">
+  <view class="top-tabs">
+    <view class="top-tab {{activeTab === 0 ? 'active' : ''}}" data-index="0" bindtap="onTabTap">资源</view>
+    <view class="top-tab {{activeTab === 1 ? 'active' : ''}}" data-index="1" bindtap="onTabTap">合作</view>
+    <view class="top-tab {{activeTab === 2 ? 'active' : ''}}" data-index="2" bindtap="onTabTap">活动</view>
+    <view class="top-tab {{activeTab === 3 ? 'active' : ''}}" data-index="3" bindtap="onTabTap">我报名的</view>
+  </view>
+
+  <view wx:if="{{activeTab === 0}}">
+    <view class="item" wx:for="{{resources}}" wx:key="_id">
+      <view class="flex-between">
+        <text class="item-title ellipsis">{{item.title}}</text>
+        <text class="tag {{item.status === 'approved' ? 'tag-green' : 'tag-amber'}}">{{item.statusText}}</text>
+      </view>
+      <text class="text-muted">{{item.timeText}}</text>
+    </view>
+    <view class="empty-wrap" wx:if="{{!resources.length}}"><view class="empty-icon">📁</view><text class="empty-text">暂无资源</text></view>
+  </view>
+
+  <view wx:if="{{activeTab === 1}}">
+    <view class="item" wx:for="{{cooperations}}" wx:key="_id">
+      <view class="flex-between">
+        <text class="item-title ellipsis">{{item.title}}</text>
+        <text class="tag {{item.status === 'approved' ? 'tag-green' : 'tag-amber'}}">{{item.statusText}}</text>
+      </view>
+      <text class="text-muted">{{item.timeText}}</text>
+    </view>
+    <view class="empty-wrap" wx:if="{{!cooperations.length}}"><view class="empty-icon">💼</view><text class="empty-text">暂无合作机会</text></view>
+  </view>
+
+  <view wx:if="{{activeTab === 2}}">
+    <view class="item" wx:for="{{activities}}" wx:key="_id">
+      <view class="flex-between">
+        <text class="item-title ellipsis">{{item.title}}</text>
+        <text class="tag {{item.status === 'approved' ? 'tag-green' : 'tag-amber'}}">{{item.statusText}}</text>
+      </view>
+      <text class="text-muted">{{item.timeText}}</text>
+    </view>
+    <view class="empty-wrap" wx:if="{{!activities.length}}"><view class="empty-icon">📅</view><text class="empty-text">暂无活动</text></view>
+  </view>
+
+  <view wx:if="{{activeTab === 3}}">
+    <view class="item" wx:for="{{mySignups}}" wx:key="_id">
+      <view class="flex-between">
+        <text class="item-title ellipsis">{{item.title}}</text>
+        <text class="tag {{item.checkin && item.checkin.checked ? 'tag-green' : 'tag-gray'}}">{{item.checkin && item.checkin.checked ? '已签到' : '未签到'}}</text>
+      </view>
+    </view>
+    <view class="empty-wrap" wx:if="{{!mySignups.length}}"><view class="empty-icon">📋</view><text class="empty-text">暂无报名</text></view>
+  </view>
+</view>
